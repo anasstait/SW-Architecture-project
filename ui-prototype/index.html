@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetPortal · UI prototype</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9 16H3z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16M10.6 6.2A9.7 9.7 0 0 1 12 6c5 0 8.5 6 8.5 6a15 15 0 0 1-2.6 3.3M6.3 8.2C4.6 9.8 3.5 12 3.5 12s3.5 6 8.5 6a8.6 8.6 0 0 0 3.8-.9"/></symbol>
+  </defs>
+</svg>
+
+<header class="bar">
+  <a class="brand" href="#/pets" aria-label="PetPortal home">
+    <span class="brand__seal" data-seal="mini"></span>
+    <span>PetPortal</span>
+  </a>
+  <nav class="bar__nav" aria-label="Main">
+    <a href="#/pets" data-nav="pets">Adopt</a>
+    <a href="#/staff/fields" data-nav="staff">Species fields</a>
+    <a href="#/medical/nour" data-nav="medical">Medical records</a>
+  </nav>
+  <label class="role">
+    <span>Signed in as</span>
+    <select id="role">
+      <option value="public">Adopter (public)</option>
+      <option value="staff">Shelter staff</option>
+      <option value="vet">Vet</option>
+    </select>
+  </label>
+  <a class="btn btn--sos" href="#/sos"><svg class="ic"><use href="#i-alert"/></svg><span class="long">Report an emergency</span><span class="short">SOS</span></a>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="foot">
+  UI prototype for CSE4203 Milestone 3, team ASA. All pets, shelters, people and records are sample data. Nothing is saved to a server.
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

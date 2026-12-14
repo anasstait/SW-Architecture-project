@@ -31,7 +31,7 @@ function requiredEnvironment(name: string): string {
   return value;
 }
 
-const databaseUrl = requiredEnvironment("DATABASE_URL");
+const databaseUrl = process.env.CORE_DATABASE_URL ?? requiredEnvironment("DATABASE_URL");
 const redisUrl = requiredEnvironment("REDIS_URL");
 const jwtSecret = requiredEnvironment("JWT_SECRET");
 

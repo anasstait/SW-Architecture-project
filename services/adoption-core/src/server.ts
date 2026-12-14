@@ -69,7 +69,7 @@ async function start(): Promise<void> {
     animals: new AnimalController(profileService),
     search: new SearchController(new SearchService(animals, schemas, cache)),
     applications: new ApplicationController(
-      new ApplicationService(applications, jobs)
+      new ApplicationService(applications, jobs, cache)
     ),
     photos: new PhotoController(new PhotoService(animals, storage, jobs)),
     internalAnimals: new InternalAnimalController(profileService)

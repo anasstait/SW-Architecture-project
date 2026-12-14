@@ -55,7 +55,7 @@ async function api(path, { method = 'GET', body, role, headers = {} } = {}, retr
 const FIELDS = { dog: [], cat: [] }, SPECIES = {};
 let PETS = [];
 const toField = f => ({ id: f.id, key: f.key, label: f.label, type: { bool: 'yesno', enum: 'choice' }[f.type] || f.type, options: f.options || [], filter: f.filterable, on: 'Stored in database' });
-const toPet = a => { const v = a.attributes || {}; return { id: a.id, name: a.name, species: (a.species_name || '').toLowerCase(), breed: v.breed || '', age: v.age || '', sex: v.sex || '', shelter: v.shelter || 'Demo City Animal Shelter', serial: v.serial || a.id.slice(0, 8), img: v.img || 'https://images.dog.ceo/breeds/terrier-norfolk/n02094114_1505.jpg', intake: v.intake || new Date(a.created_at).toLocaleDateString('en-GB'), cleared: a.is_cleared, until: v.until || 'six months from clearance', vals: v }; };
+const toPet = a => { const v = a.attributes || {}; return { id: a.id, name: a.name, species: (a.species_name || '').toLowerCase(), breed: v.breed || '', age: v.age || '', sex: v.sex || '', shelter: v.shelter || 'Demo City Animal Shelter', serial: v.serial || a.id.slice(0, 8), img: v.img || 'https://images.dog.ceo/breeds/terrier-norfolk/n02094114_1505.jpg', intake: v.intake || new Date(a.created_at).toLocaleDateString('en-GB'), cleared: a.is_cleared, status: a.status, until: v.until || 'six months from clearance', vals: v }; };
 async function loadData() {
   const species = await api('/core/species');
   for (const sp of species) {
@@ -160,7 +160,7 @@ function card(p) {
       <div class="pet__name"><strong>${esc(p.name)}</strong><span class="serial">${p.serial}</span></div>
       <span class="pet__meta">${esc(p.breed)} · ${p.age} · ${p.sex}</span>
       <div class="chips">${chips.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>
-      ${p.cleared ? `<span class="status status--ok">${icon('check')}Health cleared</span>` : `<span class="status status--wait">${icon('alert')}Vet check pending</span>`}
+      ${p.status !== 'AVAILABLE' ? `<span class="status status--wait">${icon('alert')}Reserved, application pending</span>` : p.cleared ? `<span class="status status--ok">${icon('check')}Health cleared</span>` : `<span class="status status--wait">${icon('alert')}Vet check pending</span>`}
     </div></a>`;
 }
 
@@ -187,7 +187,7 @@ function viewPet(id, q) {
         <h3>${p.species === 'dog' ? 'Dog' : 'Cat'} traits recorded by shelter staff</h3>
         <dl class="rows">${fs.map(f => `<dt>${esc(f.label)}</dt><dd>${show(f, valOf(p, f.key))}</dd>`).join('')}</dl>
         <div class="actions" id="actions">
-          <button class="btn" id="apply" ${p.cleared ? '' : 'disabled'}>Apply to adopt ${esc(p.name)}</button>
+          ${p.status === 'AVAILABLE' ? `<button class="btn" id="apply" ${p.cleared ? '' : 'disabled'}>Apply to adopt ${esc(p.name)}</button>` : `<span class="status status--wait">${icon('alert')}Reserved: an adoption application is pending</span>`}
           ${state.role === 'vet' ? `<a class="btn btn--ghost" href="#/medical/${p.id}">${icon('lock')}Medical records</a>` : ''}
         </div>
         ${p.cleared ? '' : '<p class="hint" style="margin-top:8px">Applications open once a vet clears this pet.</p>'}
@@ -225,7 +225,7 @@ function viewPet(id, q) {
         const r = await api('/core/applications', { method: 'POST', role: state.role, body: { animalId: p.id, answers: { home, otherPets: other, why } } });
         appId = 'APP-' + r.id.slice(0, 8).toUpperCase();
       } catch (err) { form.querySelector('#err').textContent = `The server refused this (${err.status}): ${err.message}. Only the Adopter role can apply.`; return; }
-      done(); toast('Application saved in the database.');
+      p.status = 'PENDING'; done(); toast('Application saved in the database. This pet is now reserved.');
     });
     form.querySelector('select').focus();
   });

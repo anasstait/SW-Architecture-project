@@ -31,7 +31,10 @@ document.querySelector('[data-seal="mini"]').innerHTML = rings(112, 18, 3);
 const seal = (text, tone = '', extra = '') => `<div class="seal ${tone ? 'seal--' + tone : ''} ${extra}">${rings()}<span class="seal__text">${text}</span></div>`;
 
 // ---------- backend ----------
-const API = 'https://asa-pp-gateway.onrender.com/api/v1';
+// Backend address comes from the link (?api=https://....trycloudflare.com) and is remembered.
+const apiParam = new URLSearchParams(location.search).get('api');
+if (apiParam) localStorage.setItem('pp-api', apiParam);
+const API = (localStorage.getItem('pp-api') || 'http://localhost:7860').replace(/\/+$/, '') + '/api/v1';
 const ACCOUNTS = { public: 'public@example.test', staff: 'shelter@example.test', vet: 'medical@example.test' };
 const tokens = {};
 async function login(role) {

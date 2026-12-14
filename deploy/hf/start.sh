@@ -5,7 +5,7 @@ set -e
 if [ -n "$ENV_FILE" ]; then printf '%s\n' "$ENV_FILE" > /tmp/app.env; set -a; . /tmp/app.env; set +a; fi
 export JWT_SECRET=${JWT_SECRET:-$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')}
 export INTERNAL_TOKEN=${INTERNAL_TOKEN:-$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')}
-cd /app
+cd "$(dirname "$0")/../.."
 PORT=3001 node services/adoption-core/dist/server.js &
 PORT=3002 CORE_SERVICE_URL=http://127.0.0.1:3001 node services/medical-records/dist/server.js &
 PORT=3003 node services/rescue-geo/dist/server.js &
